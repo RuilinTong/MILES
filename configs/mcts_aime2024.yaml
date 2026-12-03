@@ -35,7 +35,7 @@ val_rate: 0.1                           # share of selection-head training data 
 min_acc: 0.85                           # target validation accuracy
 neg_prop: 0.8                           # share of other units for which a context is used as a negative example
 # --- memory-guided tree search on uncertain questions
-inf_max_depth: 6                        # stages
+inf_max_depth: 5                        # stages
 depth_exp: 4                            # rollouts per stage
 explore_width: 5                        # minimum sub-instructions considered per position
 num_objs: 8                             # step-goals generated per position
@@ -45,7 +45,7 @@ min_conf: -1.0                          # drop candidates whose selection-head c
 inf_cond_prob: 1.0                      # probability of filling an empty Layer 1 slot with a selection-head choice
 balance_expand: 'balance'               # 'balance': keep the share of zero-shot positions when choosing positions
 update_prior: false                     # update a node's prior reward after expansion
-rand_slt: true                          # pick among scored candidates at random instead of by score
+rand_slt: false                         # pick among scored candidates at random instead of by score
 # --- models and decoding
 max_tokens: 16384                       # maximum response length
 

@@ -45,7 +45,7 @@ min_conf: -0.5                          # drop candidates whose selection-head c
 inf_cond_prob: 1.0                      # probability of filling an empty Layer 1 slot with a selection-head choice
 balance_expand: 'balance'               # 'balance': keep the share of zero-shot positions when choosing positions
 update_prior: false                     # update a node's prior reward after expansion
-rand_slt: true                          # pick among scored candidates at random instead of by score
+rand_slt: false                         # pick among scored candidates at random instead of by score
 # --- models and decoding
 max_tokens: 2048                        # maximum response length
 

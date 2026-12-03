@@ -267,7 +267,7 @@ The settings used for each benchmark are in `configs/`. This appendix explains w
 - Both layers matter: in the paper's ablation, removing either one lowered accuracy.
 
 **Memory-guided tree search** (`inf_max_depth`, `depth_exp`, `num_objs`, `obj_act_num`, `min_conf`, `inf_cond_prob`, `min_cond_conf`)
-- **Budget.** `inf_max_depth` (stages) and `depth_exp` (rollouts per stage) set the search budget for each uncertain question. The math configs use more stages than the multiple-choice configs.
+- **Budget.** `inf_max_depth` (stages) and `depth_exp` (rollouts per stage) set the search budget for each uncertain question. The provided configs all use 5 stages of 4 rollouts.
 - **Candidate pool.** At each position, the candidates that the selection heads re-rank come from `num_objs` step-goals, with `obj_act_num` retrieved units for each. A larger pool gives the selection heads more to choose from, but costs more step-goal calls.
 - **Filtering.** A candidate is kept only if both of these hold:
   - its selection head predicts success rather than failure;

@@ -28,15 +28,15 @@ max_input_tokens: 512                   # maximum tokens for extracted contextua
 # --- selection heads
 train_interval: 2                       # questions between selection-head updates
 min_samples: 20                         # new trajectories that trigger retraining a selection head
-cond_models: 5                          # classifiers trained per sub-instruction (predictions averaged)
+cond_models: 10                         # classifiers trained per sub-instruction (predictions averaged)
 n_layer: 2                              # hidden layers of the selection head
 train_steps: 50                         # minimum training steps
 val_rate: 0.1                           # share of selection-head training data used for validation
 min_acc: 0.85                           # target validation accuracy
 neg_prop: 0.8                           # share of other units for which a context is used as a negative example
 # --- memory-guided tree search on uncertain questions
-inf_max_depth: 6                        # stages
-depth_exp: 3                            # rollouts per stage
+inf_max_depth: 5                        # stages
+depth_exp: 4                            # rollouts per stage
 explore_width: 2                        # minimum sub-instructions considered per position
 num_objs: 3                             # step-goals generated per position
 obj_act_num: 3                          # sub-instructions retrieved per step-goal
