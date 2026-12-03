@@ -1,0 +1,104 @@
+# MILES configuration: AIME 2024
+# Settings are listed in two groups: those that differ between the six benchmark configs and those
+# that are the same for all benchmarks. Within each group they are ordered by component.
+
+# ======================================================================== benchmark
+dataset: 'AIME_2024'
+data_path: 'data/AIME_2024'             # prepared data, see README
+prompt_path: 'prompts'                  # 'prompts' (math) or 'prompts_choice' (multiple choice)
+
+# ======================================================================== settings that differ across benchmarks
+# --- routing
+min_ans_prop: 0.52                      # majority-answer share below which a question goes to memory-guided tree search
+# --- MCTS on confident questions
+num_rollout: 43                         # MCTS rollouts
+max_depth: 5                            # maximum MCTS depth
+root_children: 10                       # children of the root node
+num_zero_shot: 10                       # root children generated without a sub-instruction
+num_mcts: 36                            # rollouts using UCT selection; later rollouts use uncertainty-based selection
+direct_answer: false                    # complete the zero-shot root paths with the direct-answer prompt
+skip_none: true                         # ignore paths without an extracted answer when measuring answer agreement
+boost_step: 1                           # split points per step used to create extra training examples
+# --- memory construction
+min_act_size: 10                        # minimum cluster size when clustering steps into memory units
+eff_range: 2.0                          # alpha_eff: scales the applicability range of a memory unit
+center_mom: 0.0                         # momentum for moving a unit's sub-goal towards new successful cases
+obj_max_tokens: 256                     # maximum tokens for a generated step-goal
+max_input_tokens: 512                   # maximum tokens for extracted contextual conditions
+# --- selection heads
+train_interval: 1                       # questions between selection-head updates
+min_samples: 30                         # new trajectories that trigger retraining a selection head
+cond_models: 10                         # classifiers trained per sub-instruction (predictions averaged)
+n_layer: 2                              # hidden layers of the selection head
+train_steps: 50                         # minimum training steps
+val_rate: 0.1                           # share of selection-head training data used for validation
+min_acc: 0.85                           # target validation accuracy
+neg_prop: 0.8                           # share of other units for which a context is used as a negative example
+# --- memory-guided tree search on uncertain questions
+inf_max_depth: 6                        # stages
+depth_exp: 4                            # rollouts per stage
+explore_width: 5                        # minimum sub-instructions considered per position
+num_objs: 8                             # step-goals generated per position
+obj_act_num: 2                          # sub-instructions retrieved per step-goal
+inf_alpha_v: 0.0                        # 1 - beta_c2f: weight of sub-goal similarity in the combined score
+min_conf: -1.0                          # drop candidates whose selection-head confidence (z-score) is below this
+inf_cond_prob: 1.0                      # probability of filling an empty Layer 1 slot with a selection-head choice
+balance_expand: 'balance'               # 'balance': keep the share of zero-shot positions when choosing positions
+update_prior: false                     # update a node's prior reward after expansion
+rand_slt: true                          # pick among scored candidates at random instead of by score
+# --- models and decoding
+max_tokens: 16384                       # maximum response length
+
+# ======================================================================== same for all benchmarks
+# --- routing
+check_rollouts: 10                      # rollouts before the first answer-agreement check
+check_interval: '0.1,0.2,0.5'           # fractions of num_rollout at which the majority answer is re-checked
+# --- MCTS on confident questions
+max_children: 3                         # children per node
+expand_root: 5                          # root children kept for further search (acts only when smaller than root_children)
+exp_weight: 1.0                         # exploration constant C, decayed to 0.1*C over the rollouts
+alpha_acc: 0.5                          # weight of accuracy vs. confidence when ranking nodes
+alpha_v: 1.0                            # weight of similarity confidence vs. prior reward when ranking nodes
+max_boost: 0.8                          # share of candidate nodes used to create extra training examples
+# --- memory construction
+act_alpha: 1.0                          # alpha_sum: weight of the step-goal distance in clustering
+act_sum_num: 10                         # steps sampled from a cluster to summarise its sub-instruction
+min_reclu: 3                            # re-cluster a unit only once it has this multiple of the minimum data
+max_std_rate: 2.0                       # re-cluster a unit whose spread exceeds this multiple of the average spread
+act_clu_rate: 2.0                       # units within this many spreads of each other are grouped
+max_clu_size: 5                         # maximum units per group
+min_ood_act: 5                          # unmatched data needed (x minimum cluster size) before new units are summarised
+min_crt: 0.8                            # minimum correctness of a path for its steps to be used as training data
+num_select: 1                           # sub-instructions retrieved per step-goal in MCTS
+boost_factor: 2                         # retrieval candidate pool as a multiple of the number selected
+# --- selection heads
+hidden_dim: 16                          # initial hidden units; doubled while validation accuracy stays below min_acc
+batch_size: 32
+lr: 0.1                                 # learning rate (SGD)
+eval_step: 5                            # steps between validation checks
+early_stop: 3                           # validation checks without improvement before stopping
+max_key: 0.2                            # context prototypes per unit as a share of its application cases
+neg_num_rate: 3                         # negatives needed per positive before a head is trained
+chunk_len: 2                            # sentence groups per chunk when embedding reasoning context
+overlap: 1                              # sentence groups shared by consecutive chunks
+min_tokens: 20                          # minimum tokens per sentence group
+use_cuda: 1                             # use the GPU for selection heads and clustering
+# --- memory-guided tree search on uncertain questions
+exp_cand: 16                            # candidate positions considered for expansion
+eval_cand: 8                            # positions evaluated per stage
+max_path_exp: 8                         # maximum expansions per path
+inf_alpha_acc: 0.5                      # weight of answer frequency vs. prior when voting the final answer
+min_cond_conf: 0.0                      # minimum confidence (z-score) of a selection-head choice that fills an empty Layer 1 slot
+inf_obj_temp: 0.1                       # temperature for step-goal generation
+# --- models and decoding
+model_name: 'openai/gpt-4.1-mini-2025-04-14' # LiteLLM model name
+backup_model: 'openai/gpt-4.1-mini-2025-04-14' # used when a response is empty
+token_model: 'o200k_base'               # tiktoken encoding used for chunking
+embed_model: 'text-embedding-3-small'   # embedding model
+temp: 0.0                               # temperature for completions
+step_temp: 0.0                          # temperature for single reasoning steps
+obj_temp: 0.0                           # temperature for step-goal generation in MCTS
+max_try: 1                              # API attempts per request
+# --- run control
+start_sample: 0                         # skip this many questions (to resume a run)
+verbose: true                           # print search details

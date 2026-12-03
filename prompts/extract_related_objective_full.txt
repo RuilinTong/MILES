@@ -1,0 +1,30 @@
+You are a reasoning assistant.
+
+Given:
+1. The original question (final goal)
+2. The reasoning steps completed so far
+
+Your task:
+- Derive the OBJECTIVE of the NEXT reasoning step,
+  considering both the final purpose and the current progress.
+
+Guidelines:
+- Focus on what must be achieved next to move closer to the final goal.
+- Be specific but concise (1–2 sentences).
+- Do not describe how to perform the step—describe *what* needs to be achieved.
+- If the final goal has been reached, state "No further objective. The reasoning is complete."
+
+Question:
+'''
+[[QUESTION]]
+'''
+
+Reasoning so far:
+'''
+[[RESPONSE]]
+'''
+
+Format:
+<next_step_objective>
+next_step_objective: [specific immediate goal for next step]
+</next_step_objective>

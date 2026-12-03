@@ -1,0 +1,12 @@
+You are given a question and a partially completed reasoning chain. Continue the reasoning step by step, each step starts with 'Step $i$:', where $i$ is the step number, until the solution is complete. Do not restart from the beginning.
+Present the final answer choice as \(\boxed{x}\), where X is the correct choice.
+
+Question:
+'''
+[[QUESTION]]
+'''
+
+Partial reasoning chain:
+'''
+[[RESPONSE]]
+'''

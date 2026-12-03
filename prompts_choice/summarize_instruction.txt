@@ -1,0 +1,19 @@
+You are given several reasoning steps that are semantically similar.
+Your task is to summarize them into a general instruction that captures
+the shared logic or operation behind these steps.
+
+Guidelines:
+- Abstract away task-specific numbers or entities (replace them with variables or placeholders).
+- Keep the instruction short and action-oriented (like a recipe step).
+- If there are small differences across the steps, generalize to a pattern that covers them.
+- Output only one generalized instruction.
+
+Reasoning Steps:
+'''
+[[reason-steps]]
+'''
+
+Format:
+<general_instruction>
+[one-sentence generalized instruction here, using variables or placeholders if needed]
+</general_instruction>

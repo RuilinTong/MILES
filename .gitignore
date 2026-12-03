@@ -1,0 +1,5 @@
+# prepared benchmark data (GPQA must not be published in plain text) and run outputs
+data/
+runs/
+__pycache__/
+*.pyc

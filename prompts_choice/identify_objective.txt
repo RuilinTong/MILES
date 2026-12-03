@@ -1,0 +1,18 @@
+You are analyzing a step in a multi-step reasoning process.
+Your task is to identify the objective of the given reasoning step based on Question and Response so far.
+- Output exactly ONE objective.
+
+Reasoning step:
+'''
+[[NEXT-STEP]]
+'''
+
+Question:
+'''
+[[QUESTION]]
+'''
+
+Reasoning so far:
+'''
+[[RESPONSE]]
+'''

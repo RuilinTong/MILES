@@ -1,0 +1,7 @@
+What is the correct answer choice to this question:
+
+'''
+[[QUESTION]]
+'''
+
+Reason through your answer step-by-step. Then, based on your reasoning, provide the single most likely answer choice and present the answer final choice as \(\boxed{X}\), where X is the correct choice.

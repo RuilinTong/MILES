@@ -1,0 +1,29 @@
+Task: Apply the given instruction to generate the NEXT reasoning step only.
+
+First, determine how the Relevant instruction should be applied specifically to the current Question and Reasoning so far. Identify the exact quantities, variables, relationships, or facts in the current reasoning state that instantiate the instruction, and determine the concrete operation needed for this step.
+
+Then, based on this application, generate the NEXT reasoning step.
+
+Requirements for the NEXT reasoning step:
+
+* Output a single step, one sentence.
+* Be precise. Use exact numbers, variables, or terms from the question and prior steps.
+* Do not restate irrelevant details.
+* Do not explain or add extra commentary.
+* Keep it in the same style as the previous steps.
+* If the reasoning is complete, present the final answer choice as \(\boxed{x}\), where X is the correct choice.
+
+Question:
+'''
+[[QUESTION]]
+'''
+
+Reasoning so far:
+'''
+[[RESPONSE]]
+'''
+
+Relevant instruction:
+'''
+[[INSTRUCTION]]
+'''

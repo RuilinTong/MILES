@@ -1,0 +1,11 @@
+You are given a question and a partially completed reasoning chain. Continue the reasoning step by step, each step starts with 'Step $i$:', where $i$ is the step number, until the solution is complete. Do not restart from the beginning.
+And present the final answer as \(\boxed{x}\), where X is the fully simplified solution.
+
+Question:
+'''
+[[QUESTION]]
+'''
+Partial reasoning chain:
+'''
+[[RESPONSE]]
+'''

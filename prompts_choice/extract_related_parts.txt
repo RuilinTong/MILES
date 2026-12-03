@@ -1,0 +1,22 @@
+Task: Identify the DECISION-RELEVANT CONTEXT for the NEXT reasoning step only (not the whole solution).
+
+The DECISION-RELEVANT CONTEXT is the information in the Question and Reasoning so far that makes the NEXT reasoning step appropriate or motivates choosing it at the current reasoning state.
+
+Extract only the information relevant to choosing this next step. Include relevant intermediate results, relationships, constraints, observations, or unresolved aspects of the current reasoning state when they influence the choice of the next step. Exclude information that does not affect this choice.
+
+Output the identified DECISION-RELEVANT CONTEXT only.
+
+Question:
+'''
+[[QUESTION]]
+'''
+
+Reasoning so far:
+'''
+[[RESPONSE]]
+'''
+
+Next reasoning step:
+'''
+[[NEXT-STEP]]
+'''

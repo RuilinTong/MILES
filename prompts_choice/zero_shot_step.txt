@@ -1,0 +1,21 @@
+Generate the Next reasoning step that best fulfills the given Objective of the next step in the context of the Question and Reasoning so far.
+- Output a single step, one sentence.
+- Be precise. Use exact numbers, variables, or terms from the question and prior steps.
+- Do not restate irrelevant details.
+- Keep it in the same style as the previous steps.
+- If the reasoning is complete, present the final answer choice as \(\boxed{x}\), where X is the correct choice.
+
+Question:
+'''
+[[QUESTION]]
+'''
+
+Reasoning so far:
+'''
+[[RESPONSE]]
+'''
+
+Objective of the next step:
+'''
+[[OBJECTIVE]]
+'''
