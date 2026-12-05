@@ -15,7 +15,7 @@ Official code for the NeurIPS 2026 paper.
 
 **Project page:** https://artificer-ai-lab.github.io/MILES/
 
-> **Version note.** This repository contains an updated version of MILES. The prompts and the selection-head training differ from the version used for the paper, so results obtained with this code can differ from the numbers reported in the paper. The prompts used for the paper's experiments are printed in the paper's appendix.
+> **Version note.** This repository contains an updated version of MILES. The prompts, the selection-head training and some search settings differ from the version used for the paper, so results obtained with this code can differ from the numbers reported in the paper. The prompts used for the paper's experiments are printed in the paper's appendix.
 
 ## Overview
 ![Overview of MILES](assets/teaser.png)
@@ -45,7 +45,7 @@ Answer agreement routes each question. On the WRITE path, confident questions gr
 ## Setup
 
 **Requirements**
-- Python 3.9. The experiments ran with Python 3.9.25, PyTorch 2.5.1 and CUDA 12.1; `requirements.txt` pins the package versions from that environment.
+- Python 3.9. The release was tested with Python 3.9.25, PyTorch 2.5.1 and CUDA 12.1; `requirements.txt` pins the package versions from that environment.
 - A CUDA GPU. Clustering and selection-head training run on the GPU.
 - An OpenAI API key. This release supports `gpt-4.1-mini-2025-04-14` (via LiteLLM) with `text-embedding-3-small` embeddings.
 
@@ -207,7 +207,7 @@ The memory baselines are Buffer-of-Thoughts (BoT), Dynamic Cheatsheet (DC), ArcM
 - On AIME 2024, MILES reaches 66.67% with 3.99M output tokens; the best memory baseline reaches 63.33% (DC with code, 4.10M).
 - On AIME 2025, MILES ties DC with code at 60.00% while using 3.61M output tokens instead of 4.61M.
 - MILES is also the most accurate method on GPQA-Diamond (73.23%), MMLU-Pro Physics (85.00%) and MMLU-Pro Engineering (75.00%) at comparable budgets.
-- So the gains come from how the memory is built and selected, not from extra computation.
+- So the gains mainly reflect how the memory is built and selected, rather than extra computation.
 
 **Both selection layers matter** (GPT-4.1-mini)
 
